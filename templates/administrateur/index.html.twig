@@ -1,0 +1,370 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ app_name }}{% endblock %}
+{% block body %}
+	{% if permission_type.displayMenu("administrateur_add", app.user) %}
+		<div class="addButton">
+			<a type="button" class="btn btn-dark mb-2" data-bs-toggle="modal" href="#addForm">
+				<i class="bi bi-plus-circle"></i>
+				AJOUTER
+			</a>
+		</div>
+		<div class="modal fade" id="addForm" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">Ajouter un {{ entity }}</h4>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true"></button>
+					</div>
+					<div class="modal-body">
+						<form class="form-horizontal p-t-20" role="form" enctype="multipart/form-data" action="{{ path('administrateur_add') }}" method="POST" id="add-form" autocomplete="off">
+							<input type="hidden" name="token" value="{{ csrf_token('formToken') }}" />
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label class="control-label" for="profil">
+											Profil : <span class="required-field">*</span>
+										</label>
+										<select class="form-control" id="profil" name="profil" required>
+											<option></option>
+											{% for d in profils %}
+												<option value="{{ d.id }}">{{ d.libelle }}</option>
+											{% endfor %}
+										</select>
+									</div>
+								</div>
+								<div class="col-md-12 mt-2">
+									<div class="form-group">
+										<label class="control-label" for="nom">
+											Nom &amp; Prénom : <span class="required-field">*</span>
+										</label>
+										<input type="text" id="nom" placeholder="Entrer le Nom &amp; Prénom" 
+										class="form-control" name="nom" required/>
+									</div>
+								</div>
+								<div class="col-md-12 mt-2">
+									<div class="form-group">
+										<label class="control-label" for="username">
+											Identifiant : <span class="required-field">*</span>
+										</label>
+										<input type="text" id="username" placeholder="Entrer l'identifiant" 
+										class="form-control" name="username" required/>
+									</div>
+								</div>
+								<div class="col-md-12 mt-2">
+									<div class="form-group">
+										<label class="control-label" for="email">
+											Email : <span class="required-field">*</span>
+										</label>
+										<input type="text" id="email" placeholder="Entrer l'email" 
+										class="form-control" name="email" required/>
+									</div>
+								</div>
+								<div class="col-md-12 mt-2">
+									<div class="form-group">
+										<label class="control-label" for="telephone">
+											Téléphone : <span class="required-field">*</span>
+										</label>
+										<input type="text" id="telephone" placeholder="Entrer le téléphone" 
+										class="form-control" name="telephone" required/>
+									</div>
+								</div>
+								<div class="col-md-12 mt-3">
+									<div class="form-group" style="text-align:center">
+										<button class="btn btn-secondary" type="reset">
+											<i class="bi bi-x-lg"></i>
+											ANNULER
+										</button>
+										<button class="btn btn-success" type="submit">
+											<i class="bi bi-check2-all"></i>
+											ENREGISTRER
+										</button>
+									</div>
+								</div>
+							</div>
+						</form>
+					</div>  
+				</div>
+			</div>
+		</div>
+	{% endif %}
+	<div class="card table-card overflow-hidden table-nowrap">
+		<div class="table-responsive divTableMinHeight">
+			<table class="table table-hover table-striped mb-0">
+				<thead>
+					<tr class="table-thead-tr">
+						<th style="width:5%" class="text-center">#</th>
+                        {# <th style="width:15%">PROFIL</th> #}
+						<th >NOM &amp; PRENOM</th>
+                        <th style="width:15%">IDENTIFIANT</th>
+                        <th style="width:15%">EMAIL</th>
+                        <th style="width:10%" class="text-center">TELEPHONE</th>
+                        <th style="width:10%" class="text-center">DESACTIVE LE</th>
+						<th style="width:5%" class="text-center">STATUT</th>
+						<th style="width:5%" class="text-center">ACTIONS</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% set i = 1 %}
+						{% for obj in data %}
+							<tr class="table-tbody-tr">
+								<td class="text-center">
+									{{ i }}
+								</td>
+								{# <td>
+									{{ obj.user.profil.libelle }}
+								</td> #}
+								<td>
+									{{ obj.nom }}
+								</td>
+								<td>
+									{{ obj.user.username }}
+								</td>
+                                <td>
+									{{ obj.user.email }}
+								</td>
+                                <td class="text-center">
+									{{ obj.telephone }}
+								</td>
+								<td class="text-center">
+									{{ obj.dateDesactivation is not null ? obj.dateDesactivation|date("d/m/Y") : '-' }}
+								</td>
+								<td class="text-center">
+									{{ obj.user.toStringEnabled() }}
+								</td>
+								<td class="text-center">
+									<div class="btn-group">
+										<button type="button" class="btn btn-dark rounded-pill p-0 size-40 d-inline-flex align-items-center justify-content-center" data-bs-toggle="dropdown">
+											<span class="material-symbols-rounded fs-4">
+												expand_more
+											</span>
+										</button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											{% if permission_type.displayMenu("administrateur_update", app.user) %}
+												<a class="dropdown-item" data-bs-toggle="modal" href="#update-{{ obj.id|nzo_encrypt }}">
+													<span class="fa fa-edit mr-1"></span> 
+													MODIFIER
+												</a>
+											{% endif %}
+											{% if permission_type.displayMenu("administrateur_reset", app.user) %}
+												<a class="dropdown-item" data-bs-toggle="modal" href="#reset-{{ obj.id|nzo_encrypt }}">
+													<span class="fa fa-undo mr-1"></span> 
+													REINITIALISER
+												</a>
+											{% endif %}
+											{% if permission_type.displayMenu("administrateur_delete", app.user) %}
+												<a class="dropdown-item" data-bs-toggle="modal" href="#delete-{{ obj.id|nzo_encrypt }}">
+													<span class="fa fa-trash mr-1"></span> 
+													SUPPRIMER
+												</a>
+											{% endif %}
+											{% if obj.actif is defined and obj.actif == false and permission_type.displayMenu("administrateur_enable", app.user) %}
+												<a class="dropdown-item" data-bs-toggle="modal" href="#enable-{{ obj.id|nzo_encrypt }}">
+													<span class="fa fa-check mr-1"></span> 
+													ACTIVER
+												</a>
+											{% endif %}
+											{% if obj.actif is defined and obj.actif == true and permission_type.displayMenu("administrateur_disable", app.user) %}
+												<a class="dropdown-item" data-bs-toggle="modal" href="#disable-{{ obj.id|nzo_encrypt }}">
+													<span class="fa fa-times mr-1"></span> 
+													DESACTIVER
+												</a>
+											{% endif %}
+										</ul>
+									</div>
+								</td>
+							</tr>
+							<div class="modal fade" id="update-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog">
+									<div class="modal-content">
+										<div class="modal-header">
+											<h4 class="modal-title">Modifier un {{ entity }}</h4>
+											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true"></button>
+										</div>
+										<div class="modal-body">
+											<form class="form-horizontal p-t-20" role="form" enctype="multipart/form-data" action="{{ path('administrateur_update', {'id': obj.id|nzo_encrypt}) }}" method="POST" id="update-form-{{ obj.id|nzo_encrypt }}" autocomplete="off">
+												<input type="hidden" name="token" value="{{ csrf_token('myform') }}" />
+												<div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="profil-{{ obj.id|nzo_encrypt }}">
+                                                                Profil : <span class="required-field">*</span>
+                                                            </label>
+                                                            <select class="form-control" id="profil-{{ obj.id|nzo_encrypt }}" name="profil" required>
+                                                                <option></option>
+                                                                {% for d in profils %}
+                                                                    <option value="{{ d.id }}"
+                                                                    {% if obj.user.profil == d %} selected {% endif %}
+                                                                    >{{ d.libelle }}</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 mt-2">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="nom-{{ obj.id|nzo_encrypt }}">
+                                                                Nom &amp; Prénom : <span class="required-field">*</span>
+                                                            </label>
+                                                            <input type="text" id="nom-{{ obj.id|nzo_encrypt }}" placeholder="Entrer le Nom &amp; Prénom" 
+                                                            class="form-control" name="nom" required value="{{ obj.nom }}"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 mt-2">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="username-{{ obj.id|nzo_encrypt }}">
+                                                                Identifiant : <span class="required-field">*</span>
+                                                            </label>
+                                                            <input type="text" id="username-{{ obj.id|nzo_encrypt }}" placeholder="Entrer l'identifiant" 
+                                                            class="form-control" name="username" required value="{{ obj.user.username }}"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 mt-2">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="email-{{ obj.id|nzo_encrypt }}">
+                                                                Email : <span class="required-field">*</span>
+                                                            </label>
+                                                            <input type="text" id="email-{{ obj.id|nzo_encrypt }}" placeholder="Entrer l'email" 
+                                                            class="form-control" name="email" required value="{{ obj.user.email }}"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 mt-2">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="telephone-{{ obj.id|nzo_encrypt }}">
+                                                                Telephone : <span class="required-field">*</span>
+                                                            </label>
+                                                            <input type="text" id="telephone-{{ obj.id|nzo_encrypt }}" placeholder="Entrer le contact" 
+                                                            class="form-control" name="telephone" required value="{{ obj.telephone }}"/>
+                                                        </div>
+                                                    </div>
+													<div class="col-md-12 mt-3">
+														<div class="form-group" style="text-align:center">
+															<button class="btn btn-secondary" type="reset">
+																<i class="bi bi-x-lg"></i>
+																ANNULER
+															</button>
+															<button class="btn btn-success" type="submit">
+																<i class="bi bi-check2-all"></i>
+																ENREGISTRER
+															</button>
+														</div>
+													</div>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+							<div class="modal fade" id="reset-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content">
+										<div class="modal-body">
+											<form action="{{ path('administrateur_reset', {'id': obj.id|nzo_encrypt}) }}" method="POST">
+												<h5 class="font-weight-bold text-center">
+													Voulez-vous vraiment réinitialiser le mot de passe ?   
+												</h5>
+												<div class="col-lg-12 mt-3 text-center">
+													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+														<i class="bi bi-x-lg"></i>
+														NON
+													</button>
+													<button type="submit" class="btn btn-success">
+														<i class="bi bi-check2-all"></i>
+														OUI
+													</button>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+							<div class="modal fade" id="delete-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content">
+										<div class="modal-body">
+											<form action="{{ path('administrateur_delete', {'id': obj.id|nzo_encrypt}) }}" method="POST">
+												<h5 class="font-weight-bold text-center">
+													Voulez-vous vraiment supprimer cet {{ entity }} ?   
+												</h5>
+												<div class="col-lg-12 mt-3 text-center">
+													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+														<i class="bi bi-x-lg"></i>
+														NON
+													</button>
+													<button type="submit" class="btn btn-success">
+														<i class="bi bi-check2-all"></i>
+														OUI
+													</button>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+							<div class="modal fade" id="enable-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content">
+										<div class="modal-body">
+											<form action="{{ path('administrateur_enable', {'id': obj.id|nzo_encrypt}) }}" method="POST">
+												<h5 class="font-weight-bold text-center">
+													Voulez-vous vraiment activer cet {{ entity }} ?   
+												</h5>
+												<div class="col-lg-12 mt-3 text-center">
+													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+														<i class="bi bi-x-lg"></i>
+														NON
+													</button>
+													<button type="submit" class="btn btn-success">
+														<i class="bi bi-check2-all"></i>
+														OUI
+													</button>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+							<div class="modal fade" id="disable-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content">
+										<div class="modal-body">
+											<form action="{{ path('administrateur_disable', {'id': obj.id|nzo_encrypt}) }}" method="POST">
+												<h5 class="font-weight-bold text-center">
+													Voulez-vous vraiment désactiver cet {{ entity }} ?   
+												</h5>
+												<div class="col-md-12 mt-2">
+													<div class="form-group">
+														<label class="control-label" for="dateDesactivation">
+															Date Désactivation :
+														</label>
+														<input type="text" id="dateDesactivation" placeholder="Entrer la date de désactivation" 
+														class="form-control date" name="dateDesactivation" value="{{ 'now'|date('d/m/Y') }}" required/>
+													</div>
+												</div>
+												<div class="col-lg-12 mt-3 text-center">
+													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+														<i class="bi bi-x-lg"></i>
+														NON
+													</button>
+													<button type="submit" class="btn btn-success">
+														<i class="bi bi-check2-all"></i>
+														OUI
+													</button>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+						{% set i = i + 1 %}
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		{{ include('pagination.html.twig') }}
+	</div>
+{% endblock %}
+{% block javascripts %}
+	{{ parent() }}
+	<script type="text/javascript">
+        
+    </script>
+{% endblock %}

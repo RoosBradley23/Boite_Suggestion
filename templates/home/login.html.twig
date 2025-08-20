@@ -1,0 +1,83 @@
+{% extends 'base_login.html.twig' %}
+{% block title %}
+	{{ app_name }}
+{% endblock %}
+{% block body %}
+
+	<div class="content p-1 d-flex flex-column-fluid position-relative">
+		<div class="container py-4">
+			<div class="row align-items-center justify-content-center">
+				<div
+					class="col-md-10 col-lg-5 col-xl-4">
+					<!--Logo-->
+					<a href="index-2.html" class="d-flex position-relative mb-8 mt-12 z-1 align-items-center justify-content-center">
+						<span class="sidebar-icon">
+							<img src="{{ asset('logos/logo.png' ) }}" width="120"/>
+						</span>
+					</a>
+					<!--Card-->
+					<div class="card card-body p-4">
+						<h4 class="text-center">SUGGESTION BOX</h4>
+						<p class="mb-4 text-body-secondary text-center">
+							Veuillez vous connecter avec vos identifiants
+						</p>
+						<form action="https://uigator.com/assan/5.1/admin-dashboard/index.html" class=" z-1 position-relative needs-validation" novalidate="" autocomplete="off">
+							<div class="form-floating mb-3">
+								<input type="email" class="form-control" required="" id="floatingInput" placeholder="name@example.com">
+								<label for="floatingInput">Identifiant</label>
+								<span class="invalid-feedback">Veuillez entrer votre identifiant</span>
+							</div>
+							<div class="form-floating mb-3">
+								<input type="password" required="" class="form-control" id="floatingPassword" placeholder="Password">
+								<label for="floatingPassword">Mot de Passe</label>
+								<span class="invalid-feedback">Veuillez entrer votre mot de passe</span>
+							</div>
+							<div class="d-flex align-items-center justify-content-between mb-3">
+								{# <div class="form-check">
+									<input class="form-check-input me-1" id="terms" type="checkbox" value="">
+									<label class="form-check-label" for="terms">Remember Me</label>
+								</div> #}
+								<div>
+									<a href="page-auth-recover-pass.html" class="small text-body-secondary">Mot de Passe Oublié ?</a>
+								</div>
+							</div>
+                            <button type="submit" class="w-100 btn btn-lg btn-success">
+                                <span class="material-symbols-rounded align-middle me-2">
+                                    login
+                                </span>
+                                CONNEXION
+                            </button>
+
+							{# <button class="w-100 btn btn-lg btn-primary" type="submit">Sign In</button> #}
+							{# <hr class="mt-4 mb-3">
+							<p class="text-body-secondary text-center">
+								Don’t have an account yet?
+								<a href="page-auth-signup.html" class="ms-2 text-body">Sign Up</a>
+
+							</p>
+							<div class="d-flex align-items-center pb-3">
+								<span class="flex-grow-1 border-bottom pt-1"></span>
+								<span class="d-inline-flex align-items-center justify-content-center lh-1 size-30 rounded-circle text-mono">or</span>
+								<span class="flex-grow-1 border-bottom pt-1"></span>
+							</div>
+							<div class="d-grid">
+								<a href="#!" class="d-flex justify-content-center hover-lift btn-secondary btn position-relative center-both">
+									<div class="position-relative d-flex align-items-center">
+										<svg fill="currentColor" class="me-2" width="16" height="16" xmlns="http://www.w3.org/2000/svg" role="img" viewbox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+										<span>sign in with google</span>
+									</div>
+								</a>
+							</div> #}
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+{% endblock %}
+{% block javascripts %}
+	{{ parent() }}
+	<script type="text/javascript"></script>
+{% endblock %}

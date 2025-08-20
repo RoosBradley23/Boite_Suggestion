@@ -1,0 +1,306 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ app_name }}{% endblock %}
+{% block body %}
+	<div class="addButton">
+		<a type="button" class="btn btn-dark mb-2" data-bs-toggle="modal" href="#add">
+			<i class="bi bi-plus-circle"></i>
+			AJOUTER
+		</a>
+	</div>
+	<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Ajouter un {{ entity }}</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-horizontal p-t-20" role="form" action="{{ path('app_generic_add', {'entity': entity, 'redirectUrl' : app.request.attributes.get('_route') }) }}" 
+                        method="POST" id="add-form" autocomplete="off">
+                        <input type="hidden" name="token" value="{{ csrf_token('formToken') }}" />
+                        <div class="row">
+							<div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="typeProfil">
+                                        Type Profil :
+                                    </label>
+                                    <select class="form-control" id="typeProfil" name="typeProfil" required>
+                                        <option></option>
+                                        {% for d in typesProfils %}
+                                            <option value="{{ d.id }}">{{ d.libelle }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="code">
+                                        Code :
+                                    </label>
+                                    <input type="text" id="code" placeholder="Entrer le code" 
+                                    class="form-control" name="code" required/>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="libelle">
+                                        Libellé :
+                                    </label>
+                                    <input type="text" id="libelle" placeholder="Entrer le libellé" 
+                                    class="form-control" name="libelle" required />
+                                </div>
+                            </div>
+							<div class="col-md-12 mt-2">
+                                <div class="form-group">
+                                    <label class="control-label" for="description">
+                                        Description :
+                                    </label>
+                                    <textarea type="text" id="description" rows="6" placeholder="Entrer la description" 
+                                    class="form-control" name="description"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <div class="form-group" style="text-align:center">
+                                    <button class="btn btn-secondary" type="reset">
+                                        <i class="bi bi-x-lg"></i>
+                                        ANNULER
+                                    </button>
+                                    <button class="btn btn-success" type="submit">
+                                        <i class="bi bi-check2-all"></i>
+                                        ENREGISTRER
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>  
+            </div>
+        </div>
+    </div>
+	<div class="card table-card overflow-hidden table-nowrap">
+		<div class="table-responsive divTableMinHeight">
+			<table class="table table-hover table-striped mb-0">
+				<thead>
+					<tr class="table-thead-tr">
+						<th style="width:5%" class="text-center">#</th>
+						<th style="width:10%">CODE</th>
+						<th style="width:25%">LIBELLE</th>
+						<th>DESCRIPTION</th>
+						<th style="width:15%">TYPE PROFIL</th>
+						<th style="width:8%" class="text-center">STATUT</th>
+						<th style="width:8%" class="text-center">ACTIONS</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% set i = 1 %}
+						{% for obj in data %}
+							<tr class="table-tbody-tr">
+								<td class="text-center">
+									{{ i }}
+								</td>
+								<td>
+									{{ obj.code }}
+								</td>
+								<td>
+									{{ obj.libelle }}
+								</td>
+								<td>
+									{{ obj.description }}
+								</td>
+								<td>
+									{{ obj.typeProfil.libelle }}
+								</td>
+								<td class="text-center">
+									{{ obj.toStringActif() }}
+								</td>
+								<td class="text-center">
+									<div class="btn-group">
+										<button type="button" class="btn btn-dark rounded-pill p-0 size-40 d-inline-flex align-items-center justify-content-center" data-bs-toggle="dropdown">
+											<span class="material-symbols-rounded fs-4">
+												expand_more
+											</span>
+										</button>
+										<ul class="dropdown-menu dropdown-menu-end">
+											<a class="dropdown-item" href="{{ path('permission_profil_update_form', {'id': obj.id|nzo_encrypt  }) }}">
+												<span class="fa fa-shield-alt mr-1"></span>
+												PERMISSIONS
+											</a>
+											<a class="dropdown-item" data-bs-toggle="modal" href="#update-{{ obj.id|nzo_encrypt }}">
+												<span class="fa fa-edit mr-1"></span> 
+												MODIFIER
+											</a>
+											<a class="dropdown-item" data-bs-toggle="modal" href="#delete-{{ obj.id|nzo_encrypt }}">
+												<span class="fa fa-trash mr-1"></span> 
+												SUPPRIMER
+											</a>
+											{% if obj.actif is defined and obj.actif == false %}
+												<a class="dropdown-item" data-bs-toggle="modal" href="#enable-{{ obj.id|nzo_encrypt }}">
+													<span class="fa fa-check mr-1"></span> 
+													ACTIVER
+												</a>
+											{% endif %}
+											{% if obj.actif is defined and obj.actif == true %}
+												<a class="dropdown-item" data-bs-toggle="modal" href="#disable-{{ obj.id|nzo_encrypt }}">
+													<span class="fa fa-times mr-1"></span> 
+													DESACTIVER
+												</a>
+											{% endif %}
+										</ul>
+									</div>
+								</td>
+							</tr>
+							<div class="modal fade" id="update-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog">
+									<div class="modal-content">
+										<div class="modal-header">
+											<h4 class="modal-title">Modifier un {{ entity }}</h4>
+											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true"></button>
+										</div>
+										<div class="modal-body">
+											<form class="form-horizontal p-t-20" role="form" action="{{ path('app_generic_update', {'entity': entity, 'id': obj.id|nzo_encrypt, 'redirectUrl' : app.request.attributes.get('_route') }) }}" 
+												method="POST" id="update-form-{{ obj.id|nzo_encrypt }}" autocomplete="off">
+												<input type="hidden" name="token" value="{{ csrf_token('myform') }}" />
+												<div class="row">
+													<div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="typeProfil-{{ obj.id|nzo_encrypt }}">
+                                                                Type Profil :
+                                                            </label>
+                                                            <select class="form-control" id="typeProfil-{{ obj.id|nzo_encrypt }}" name="typeProfil" required>
+                                                                <option></option>
+                                                                {% for d in typesProfils %}
+                                                                    <option value="{{ d.id }}"
+                                                                    {% if obj.typeProfil == d %} selected {% endif %}
+                                                                    >{{ d.libelle }}</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+													<div class="col-md-12 mt-2">
+														<div class="form-group">
+															<label class="control-label" for="code-{{ obj.id|nzo_encrypt }}">
+																Code :
+															</label>
+															<input type="text" id="code-{{ obj.id|nzo_encrypt }}" placeholder="Entrer le code" 
+															class="form-control" name="code" required value="{{ obj.code }}"/>
+														</div>
+													</div>
+													<div class="col-md-12 mt-2">
+														<div class="form-group">
+															<label class="control-label" for="libelle-{{ obj.id|nzo_encrypt }}">
+																Libellé :
+															</label>
+															<input type="text" id="libelle-{{ obj.id|nzo_encrypt }}" placeholder="Entrer le libellé" 
+															class="form-control" name="libelle" required value="{{ obj.libelle }}"/>
+														</div>
+													</div>
+													<div class="col-md-12 mt-2">
+														<div class="form-group">
+															<label class="control-label" for="description-{{ obj.id|nzo_encrypt }}">
+																Description :
+															</label>
+															<textarea type="text" id="description-{{ obj.id|nzo_encrypt }}" rows="6" placeholder="Entrer la description" 
+															class="form-control" name="description">{{ obj.description }}</textarea>
+														</div>
+													</div>
+													<div class="col-md-12 mt-3">
+														<div class="form-group" style="text-align:center">
+															<button class="btn btn-secondary" type="reset">
+																<i class="bi bi-x-lg"></i>
+																ANNULER
+															</button>
+															<button class="btn btn-success" type="submit">
+																<i class="bi bi-check2-all"></i>
+																ENREGISTRER
+															</button>
+														</div>
+													</div>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+							<div class="modal fade" id="delete-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content">
+										<div class="modal-body">
+											<form action="{{ path('app_generic_delete', {'entity': entity, 'id': obj.id|nzo_encrypt, 'redirectUrl' : app.request.attributes.get('_route') }) }}" method="POST">
+												<h5 class="font-weight-bold text-center">
+													Voulez-vous vraiment supprimer ce {{ entity }} ?   
+												</h5>
+												<div class="col-lg-12 mt-3 text-center">
+													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+														<i class="bi bi-x-lg"></i>
+														NON
+													</button>
+													<button type="submit" class="btn btn-success">
+														<i class="bi bi-check2-all"></i>
+														OUI
+													</button>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+							<div class="modal fade" id="enable-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content">
+										<div class="modal-body">
+											<form action="{{ path('app_generic_enable', {'entity': entity, 'id': obj.id|nzo_encrypt, 'redirectUrl' : app.request.attributes.get('_route') }) }}" method="POST">
+												<h5 class="font-weight-bold text-center">
+													Voulez-vous vraiment activer ce {{ entity }} ?   
+												</h5>
+												<div class="col-lg-12 mt-3 text-center">
+													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+														<i class="bi bi-x-lg"></i>
+														NON
+													</button>
+													<button type="submit" class="btn btn-success">
+														<i class="bi bi-check2-all"></i>
+														OUI
+													</button>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+							<div class="modal fade" id="disable-{{ obj.id|nzo_encrypt }}" tabindex="-1" role="dialog" aria-hidden="true">
+								<div class="modal-dialog modal-dialog-centered">
+									<div class="modal-content">
+										<div class="modal-body">
+											<form action="{{ path('app_generic_disable', {'entity': entity, 'id': obj.id|nzo_encrypt, 'redirectUrl' : app.request.attributes.get('_route') }) }}" method="POST">
+												<h5 class="font-weight-bold text-center">
+													Voulez-vous vraiment désactiver ce {{ entity }} ?   
+												</h5>
+												<div class="col-lg-12 mt-3 text-center">
+													<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+														<i class="bi bi-x-lg"></i>
+														NON
+													</button>
+													<button type="submit" class="btn btn-success">
+														<i class="bi bi-check2-all"></i>
+														OUI
+													</button>
+												</div>
+											</form>
+										</div>  
+									</div>
+								</div>
+							</div>
+						{% set i = i + 1 %}
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		{{ include('pagination.html.twig') }}
+	</div>
+{% endblock %}
+{% block javascripts %}
+	{{ parent() }}
+	<script type="text/javascript">
+
+    </script>
+{% endblock %}

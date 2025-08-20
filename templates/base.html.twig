@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <meta name="keywords" content="">
+    <title>{% block title %}ORABOX{% endblock %}</title>
+    {% block stylesheets %}
+        <!--Bootstrap icons-->
+        <link href="{{ asset('templates/fonts/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+        <!--Google web fonts-->
+        <link rel="stylesheet" href="{{ asset('templates/hankenGroteskFonts.css') }}">
+        <link rel="stylesheet" href="{{ asset('templates/MaterialSymbols.css') }}"/>
+        <!--Simplebar css-->
+        <link rel="stylesheet" href="{{ asset('templates/vendor/css/simplebar.min.css') }}">
+        <!--Choices css-->
+        <link rel="stylesheet" href="{{ asset('templates/vendor/css/choices.min.css') }}">
+        <!--Date range picker-->
+        <link rel="stylesheet" href="{{ asset('templates/vendor/css/daterangepicker.css') }}">
+        <!--Main style-->
+        <link rel="stylesheet" href="{{ asset('templates/css/style.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('templates/select2/select2.bundle.css') }}">
+        <link rel="stylesheet" href="{{ asset('templates/fontawesome/css/fontawesome.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('templates/fontawesome/css/all.min.css') }}">
+    {% endblock %}
+    <link rel="icon" href="{{ asset('logos/favicon.png') }}" />
+</head>
+<style>
+    .table-thead-tr {
+        background-color: #d9d9d9;
+        vertical-align: middle;
+    }
+    .table-tbody-tr > td {
+        vertical-align: middle;
+    }
+    .divTableMinHeight {
+        min-height: 700px
+    }
+    .addButton {
+        text-align: right
+    }
+    .required-field {
+        color: red
+    }
+    legend {
+        background-color: #000;
+        color: #fff;
+        padding: 3px 6px;
+    }
+
+</style>
+<body>
+    <!--////////////////// PreLoader Start//////////////////////-->
+    <div class="loader bg-gradient-primary text-white">
+        <div class="content flex-column p-4 pb-0 d-flex justify-content-center align-items-center flex-column-fluid position-relative">
+            <div class="w-100 h-100 position-relative d-flex align-items-center justify-content-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-loader spinner-grow  me-2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                <div>
+                    <span>Chargement en cours ...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--////////////////// /.PreLoader END//////////////////////-->
+    <div class="d-flex flex-column flex-root">
+        <div class="page d-flex flex-row flex-column-fluid">
+
+        <!--///////////Page sidebar begin///////////////-->
+        {{ include('sidebar.html.twig') }}
+        <!--///////////Page Sidebar End///////////////-->
+
+        <!--///Sidebar close button for 991px or below devices///-->
+        <div class="sidebar-close d-lg-none"><a href="#"></a></div>
+        <!--///.Sidebar close end///-->
+
+        <!--///////////Page content wrapper///////////////-->
+        <main class="page-content d-flex flex-column flex-row-fluid">
+
+            <!--//page-header//-->
+            {{ include('header.html.twig') }}
+            <!--Main Header End-->
+
+            <div class="content pt-1 px-3 px-lg-6 d-flex flex-column-fluid">
+                <div class="container-fluid px-0">
+                    <div class="row">
+                        <div class="col-12"> 
+                        {{ include('notifications.html.twig') }}
+                        {% block body %}{% endblock %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--//Page-footer//-->
+            {{ include('footer.html.twig') }}
+            <!--/.Page Footer End-->
+
+        </main>
+        <!--///////////Page content wrapper End///////////////-->
+
+        </div>
+    </div>
+    <div class="position-fixed start-50 top-0 translate-middle-x p-3" style="z-index: 1080">
+		<div id="formRequiredMessageToast" class="toast bg-danger text-white border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+			<div class="d-flex">
+				<div class="toast-body">
+					Veuillez remplir tous les champs obligatoires (*).
+				</div>
+				<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+		</div>
+	</div>
+    {% block javascripts %}
+        <!--////////////Theme Core scripts Start/////////////////-->
+        <script src="{{ asset('templates/js/theme.bundle.min.js') }}"></script>
+        <!--////////////Theme Core scripts End/////////////////-->
+        <!--Dashboard duration calendar-->
+        <script src="{{ asset('templates/vendor/moment.min.js') }}"></script>
+        <script src="{{ asset('templates/vendor/daterangepicker.js') }}"></script>
+        <script src="{{ asset('templates/select2/select2.bundle.js') }}"></script>
+        <script src="{{ asset('templates/fontawesome/js/fontawesome.min.js') }}"></script>
+        <script src="{{ asset('templates/fontawesome/js/all.min.js') }}"></script>
+        <script src="https://cdn.datatables.net/1.12.0/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.12.0/js/dataTables.bootstrap5.min.js"></script>
+        <script src="{{ asset('templates/js/chart.js') }}"></script>
+        <script>
+            //enable select2 on modal
+            $('body').on('shown.bs.modal', '.modal', function() {
+                $(this).find('select').each(function() {
+                    dropdownParent = $(this)[0].closest(".modal")
+                    $(this).select2({
+                        placeholder: "Choisir...",
+                        //allowClear: true,
+                        dropdownParent: dropdownParent
+                    });
+                });
+            });
+
+            $(function() {
+                $('.date').daterangepicker({
+                    autoUpdateInput: false,
+                    autoApply: true,
+                    singleDatePicker: true,
+                    showDropdowns: true,
+                    minYear: 1901,
+                    maxYear: parseInt(moment().format('YYYY'),10),
+                    locale: {
+                        format: 'DD/MM/YYYY'
+                    }
+                });
+                $('.date').on('apply.daterangepicker', function(ev, picker) {
+                    $(this).val(picker.startDate.format('DD/MM/YYYY'));
+                });
+            });
+            //check if value is a numeric
+            function checkIfValueIsNumeric(arg) {
+                var $this = arg;
+                var input = $this.val();
+                $this.val(function () {
+                    return (isNaN(input)) ? "" : input
+                });
+            }
+            //formatter les montants saisis
+            function formatAmount(arg) {
+                var $this = arg;
+                var input = $this.val();
+                var input = input.replace(/[\D\s\._\-]+/g, "");
+                input = input ? parseInt(input, 10) : 0;
+                $this.val(function () {
+                    return (input === 0) ? "" : input.toLocaleString("en-US");
+                });
+            }
+            //formatter les montants calculés
+            function formatAmountCalc(input) {
+                input = input ? parseInt(input, 10) : 0;
+                return (input === 0) ? "" : input.toLocaleString("en-US");
+            }
+            function calculCotisation(arg){
+                formatAmount(arg)
+                var cotisation = 0
+                var salaire = parseFloat(arg.val().replaceAll(",",""))
+                if(salaire <= 100000){
+                    cotisation = salaire*0.02
+                }else if(salaire >= 100001 && salaire <= 200000){
+                    cotisation = (0.02 * 100000) + 0.01 * (salaire - 100000) 
+                }else if(salaire >= 200001 && salaire <= 400000){
+                    cotisation = (0.02 * 100000) + (0.01 * 100000) + 0.005 * (salaire - 200000) 
+                }else if(salaire >= 400001){
+                    cotisation = (0.02 * 100000) + (0.01 * 100000) + (0.005 * 200000) + 0.0025 * (salaire - 400000) 
+                }
+                document.getElementById("montantCotisation").value = formatAmountCalc(Math.round(cotisation))
+            }
+        </script>
+    {% endblock %}
+</body>
+</html>

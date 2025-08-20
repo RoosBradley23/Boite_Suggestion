@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suggestion{% endblock %}
+
+{% block body %}
+    <h1>Suggestion</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ suggestion.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ suggestion.titre }}</td>
+            </tr>
+            <tr>
+                <th>Desription</th>
+                <td>{{ suggestion.desription }}</td>
+            </tr>
+            <tr>
+                <th>Date_creation</th>
+                <td>{{ suggestion.dateCreation ? suggestion.dateCreation|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_suggestion_index') }}">back to list</a>
+
+    <a href="{{ path('app_suggestion_edit', {'id': suggestion.id}) }}">edit</a>
+
+    {{ include('suggestion/_delete_form.html.twig') }}
+{% endblock %}

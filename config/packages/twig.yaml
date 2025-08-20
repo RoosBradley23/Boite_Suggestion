@@ -1,0 +1,15 @@
+twig:
+    default_path: '%kernel.project_dir%/templates'
+    globals:
+        app_name: "REPORTINGS BCRG"
+        app_long_name: "AUTOMATISATION DES REPORTINGS BCRG"
+        app_version: 'v1'
+        app_logo: 'logo/logo_app.png'
+        login_logo: 'logo/logo_app.png'
+        app_sexe_type_service: "@app_sexe_type_service"
+        app_statut_type_service: "@app_statut_type_service"
+        permission_type: "@app_permission_type_service"
+        app_sens_type_service: "@app_sens_type_service"
+when@test:
+    twig:
+        strict_variables: true

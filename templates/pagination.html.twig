@@ -1,0 +1,151 @@
+{% if search is defined and search == "yes" %}
+    {% if pagination.pageCount > 1 %}
+        <form role="form" action="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) }}" id="submitPaginationForm" method="POST"> 
+            
+            <input type="hidden" name="search_code" value="{{ search_code is defined ? search_code : '' }}"/>
+            <input type="hidden" name="search_libelle" value="{{ search_libelle is defined ? search_libelle : '' }}"/>
+            <input type="hidden" name="search_description" value="{{ search_description is defined ? search_description : '' }}"/> 
+            <input type="hidden" name="search_caissier" value="{{ search_caissier is defined ? search_caissier : '' }}"/> 
+            <input type="hidden" name="search_compte" value="{{ search_compte is defined ? search_compte : '' }}"/>    
+            <input type="hidden" name="search_exercice" value="{{ search_exercice is defined ? search_exercice : '' }}"/>     
+            <input type="hidden" name="search_type_operation" value="{{ search_type_operation is defined ? search_type_operation : '' }}"/>     
+            <input type="hidden" name="search_montant" value="{{ search_montant is defined ? search_montant : '' }}"/>   
+
+            <input type="hidden" name="page" value="" id="paginationActivePageContent"/>
+            <ul class="pagination justify-content-center mt-3">
+                {% if pagination.previous is defined %}
+                    <li class="page-item">
+                        <a class="page-link" rel="prev" href="javascript:;" onclick="submitPaginationForm({{ pagination.previous }})">Précédent
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">Précédent</span>
+                    </li>
+                {% endif %}
+
+                {% if pagination.startPage > 1 %}
+                    <li class="page-item">
+                        <a class="page-link" href="javascript:;" onclick="submitPaginationForm(1)">1</a>
+                    </li>
+                    {% if pagination.startPage == 3 %}
+                        <li class="page-item">
+                            <a class="page-link" href="javascript:;" onclick="submitPaginationForm(2)">2</a>
+                        </li>
+                    {% elseif pagination.startPage != 2 %}
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    {% endif %}
+                {% endif %}
+
+                {% for page in pagination.pagesInRange %}
+                    {% if page != pagination.current %}
+                        <li class="page-item">
+                            <a class="page-link" href="javascript:;" onclick="submitPaginationForm({{ page }})">{{ page }}</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ page }}</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if pagination.pageCount > pagination.endPage %}
+                    {% if pagination.pageCount > (pagination.endPage + 1) %}
+                        {% if pagination.pageCount > (pagination.endPage + 2) %}
+                            <li class="page-item disabled">
+                                <span class="page-link">&hellip;</span>
+                            </li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link" href="javascript:;" onclick="submitPaginationForm({{ pagination.pageCount - 1 }})">{{ pagination.pageCount - 1 }}</a>
+                            </li>
+                        {% endif %}
+                    {% endif %}
+                    <li class="page-item">
+                        <a class="page-link" href="javascript:;" onclick="submitPaginationForm({{ pagination.pageCount }})">{{ pagination.pageCount }}</a>
+                    </li>
+                {% endif %}
+
+                {% if pagination.next is defined %}
+                    <li class="page-item">
+                        <a class="page-link" rel="next" href="javascript:;" onclick="submitPaginationForm({{ pagination.next }})">Suivant</a>
+                    </li>
+                {% else %}
+                    <li  class="page-item disabled">
+                        <span class="page-link">Suivant</span>
+                    </li>
+                {% endif %}
+            </ul>
+        </form>
+    {% endif %}
+{% else %}
+    {% if pagination.pageCount > 1 %}
+        <ul class="pagination justify-content-center mt-3">
+
+            {% if pagination.previous is defined %}
+                <li class="page-item">
+                    <a class="page-link" rel="prev" href="?page={{ pagination.previous }}">Précédent</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">Précédent</span>
+                </li>
+            {% endif %}
+
+            {% if pagination.startPage > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">1</a>
+                </li>
+                {% if pagination.startPage == 3 %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=2">2</a>
+                    </li>
+                {% elseif pagination.startPage != 2 %}
+                    <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                    </li>
+                {% endif %}
+            {% endif %}
+
+            {% for page in pagination.pagesInRange %}
+                {% if page != pagination.current %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page }}">{{ page }}</a>
+                    </li>
+                {% else %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ page }}</span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if pagination.pageCount > pagination.endPage %}
+                {% if pagination.pageCount > (pagination.endPage + 1) %}
+                    {% if pagination.pageCount > (pagination.endPage + 2) %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&hellip;</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ pagination.pageCount - 1 }}">{{ pagination.pageCount - 1 }}</a>
+                        </li>
+                    {% endif %}
+                {% endif %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ pagination.pageCount }}">{{ pagination.pageCount }}</a>
+                </li>
+            {% endif %}
+
+            {% if pagination.next is defined %}
+                <li class="page-item">
+                    <a class="page-link" rel="next" href="?page={{ pagination.next }}">Suivant</a>
+                </li>
+            {% else %}
+                <li  class="page-item disabled">
+                    <span class="page-link">Suivant</span>
+                </li>
+            {% endif %}
+        </ul>
+    {% endif %}
+{% endif %}
